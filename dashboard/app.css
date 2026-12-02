@@ -1,0 +1,71 @@
+/* Token Launch Radar — dark navy + amber. One palette, one spacing scale. */
+:root {
+  --bg: #0c1424;
+  --panel: #131f38;
+  --panel-2: #182742;
+  --line: #26375c;
+  --text: #e9eef8;
+  --muted: #9aa9c4;
+  --amber: #f2b33d;
+  --teal: #3ec6a7;
+  --red: #e56b6b;
+  --green: #5ec98a;
+  --radius: 12px;
+  --gap: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.top { background: linear-gradient(180deg, #16233f, var(--bg)); border-bottom: 1px solid var(--line); padding: 34px 0 22px; }
+.kicker { color: var(--amber); letter-spacing: .14em; font-size: 12px; font-weight: 700; margin: 0 0 10px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+.lede { color: var(--muted); max-width: 72ch; margin: 0 0 18px; font-size: 16px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.stat b { display: block; font-size: 20px; color: var(--amber); }
+.stat span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+main { padding: 22px 0 8px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: var(--gap); }
+h2 { font-size: 19px; margin: 0 0 8px; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+.fine { color: var(--muted); font-size: 13px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.controls label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.controls input, .controls select {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 14px; min-width: 150px;
+}
+.controls input:focus, .controls select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.count { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+.table-card { padding: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; background: var(--panel-2); position: sticky; top: 0; }
+th[data-sort] { cursor: pointer; }
+th[data-sort]:hover { color: var(--amber); }
+tbody tr:hover { background: var(--panel-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.name a { color: var(--text); text-decoration: none; font-weight: 600; }
+td.name a:hover { color: var(--amber); text-decoration: underline; }
+.slug { color: var(--muted); font-size: 12px; display: block; }
+.pill { display: inline-block; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; font-size: 12px; color: var(--muted); }
+.up { color: var(--green); }
+.down { color: var(--red); }
+#detail h2 { margin-bottom: 4px; }
+#detail .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+#detail .cell { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+#detail .cell span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; }
+#detail .cell b { font-size: 17px; font-variant-numeric: tabular-nums; }
+#detail ol { margin: 8px 0 0; padding-left: 22px; }
+#detail ol li { margin-bottom: 8px; }
+#detail .back { display: inline-block; margin-top: 14px; color: var(--amber); background: none; border: 1px solid var(--amber); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
+footer { padding: 10px 20px 30px; }
+@media (max-width: 640px) {
+  h1 { font-size: 26px; }
+  th:nth-child(4), td:nth-child(4) { display: none; }
+}

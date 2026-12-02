@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">TOKEN LAUNCH RADAR &middot; SNAPSHOT <span id="asof">&mdash;</span></p>
+    <h1>Which launch is worth farming next?</h1>
+    <p class="lede">197 protocols that record no token yet, ranked by what a launch would be worth if their record stayed as it is. Every row states its implied value, the model behind it, and six concrete steps to farm it — with what each step costs and how long it takes.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" id="model-card">
+    <h2>How the value is modelled</h2>
+    <p id="formula" class="formula"></p>
+    <p class="fine">Implied value follows only from the snapshot's own figures: TVL (damped, so size alone does not win), seven-day TVL growth clamped to &minus;50&hellip;+150%, how long the protocol has run with no token, and how many chains it runs on. No protocol name is ever special-cased. A protocol is called pre-token when its DefiLlama record carries no token — no CoinGecko id, no ticker, no market cap — never a claim that it has none.</p>
+  </section>
+  <section class="card controls" aria-label="Board controls">
+    <label>Search <input id="q" type="search" placeholder="Name or slug&hellip;" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Token status
+      <select id="status">
+        <option value="pre">Pre-token board</option>
+        <option value="live">Live tokens (already trading)</option>
+      </select>
+    </label>
+    <label>Min TVL <select id="mintvl">
+      <option value="0">Any TVL</option>
+      <option value="50000000">$50M+</option>
+      <option value="100000000">$100M+</option>
+      <option value="500000000">$500M+</option>
+      <option value="1000000000">$1B+</option>
+    </select></label>
+    <label>Sort by <select id="sort">
+      <option value="rank">Rank</option>
+      <option value="value">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7d change</option>
+      <option value="age">Age</option>
+    </select></label>
+  </section>
+  <p class="count" id="count"></p>
+  <section class="card table-card">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th><th data-sort="rank">Protocol</th><th>Category</th><th>Chains</th>
+        <th data-sort="value">Implied value</th><th data-sort="tvl">TVL</th><th data-sort="growth">7d</th><th data-sort="age">Age</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="fine" id="live-note" hidden>Live tokens already trade: the market cap shown is the market's own value, not this radar's model. They are never mixed into the ranked board.</p>
+  </section>
+  <section class="card" id="detail" hidden></section>
+</main>
+<footer class="wrap fine">
+  <p>Data: sealed DefiLlama snapshot, fetched once for this bounty; the board never updates itself. Implied values are this entry's own claim, not a prediction that a token will be issued or what it would trade at. Built for the make.fun token-radar-01 bounty.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
